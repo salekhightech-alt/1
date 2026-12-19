@@ -1,0 +1,313 @@
+/* GITI WORLD DRIVE — original, dependency-free WebGL world layer */
+.hero{padding-top:8px}
+.hero-topline{max-width:1640px;padding:0 4px;margin-bottom:8px}
+.hero-stage{
+  width:min(100%,calc(90vh * 16 / 9));max-width:1640px;aspect-ratio:16/9;min-height:560px;max-height:90vh;
+  border-radius:20px;border:1px solid rgba(93,207,255,.42);
+  background:radial-gradient(ellipse at 50% 45%,#15134b 0%,#080d28 45%,#02040f 100%);
+  box-shadow:0 40px 120px #000a,0 0 0 1px #8a6cff20,0 0 90px #1ecbff18;
+  transform:none!important;isolation:isolate;
+}
+.hero-image-layer{opacity:.19;filter:saturate(1.35) brightness(.55) blur(1.4px);transform:scale(1.07)!important}
+.hero-image-layer img{object-fit:cover;object-position:center 43%}
+.hero-vignette{z-index:2;background:linear-gradient(90deg,rgba(3,5,22,.78),rgba(3,5,22,.18) 45%,rgba(3,5,22,.38)),linear-gradient(0deg,rgba(3,5,22,.72),transparent 35%,rgba(3,5,22,.12))}
+#heroParticles{z-index:3;opacity:.38}
+.hero-hud,.hero-side-note,.image-hotspot,.hero-scanline,.motion-permission{display:none!important}
+#gitiDriveCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;outline:none;touch-action:pan-y;cursor:crosshair}
+.drive-ui{position:absolute;inset:0;z-index:7;pointer-events:none;color:#f3f7ff;font-family:'Space Grotesk','Vazirmatn',sans-serif}
+.drive-ui button,.drive-ui a,.drive-ui .portal-tag{pointer-events:auto}
+.drive-top-left{position:absolute;left:clamp(18px,3.2%,48px);top:clamp(16px,3.2%,34px);max-width:min(43%,520px);text-shadow:0 3px 20px #000}
+.drive-eyebrow{display:flex;align-items:center;gap:9px;color:#9ebce9;font:700 9px/1.4 'Space Grotesk',sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.drive-eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65ffd4;box-shadow:0 0 15px #65ffd4;animation:drivePulse 1.8s infinite}
+.drive-title{margin:13px 0 2px;font:800 clamp(32px,5.5vw,76px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.065em;color:#fff;text-shadow:0 0 28px #36dfff35,0 3px 0 #090d27}
+.drive-title span{background:linear-gradient(100deg,#fff 5%,#7cecff 42%,#b78aff 78%,#ff79d7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.drive-subtitle{margin:10px 0 0;color:#c2cee8;font-size:clamp(10px,1vw,13px);letter-spacing:.03em;max-width:39ch;line-height:1.8}
+.drive-top-right{position:absolute;right:clamp(16px,2.5%,36px);top:clamp(16px,3%,30px);display:flex;align-items:flex-end;flex-direction:column;gap:8px}
+.drive-status-card{min-width:162px;padding:10px 13px;border:1px solid #80cfff38;border-radius:13px;background:linear-gradient(140deg,#07142dcc,#100a2ecc);backdrop-filter:blur(15px);box-shadow:0 12px 36px #0005}
+.drive-status-card small{display:block;color:#8da9d8;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+.drive-status-card b{display:block;margin-top:3px;color:#eaffff;font:700 13px 'Space Grotesk';letter-spacing:.1em}
+.drive-status-row{display:flex;gap:12px;align-items:center;margin-top:7px;color:#94a8d0;font:600 8px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.drive-status-row strong{color:#68f0ff;font-weight:700}
+.drive-actions{display:flex;gap:7px;align-items:center}
+.drive-glass-btn{border:1px solid #91d9ff55;border-radius:999px;background:#07132bc9;color:#dffaff;padding:8px 11px;font:700 8px 'Space Grotesk';letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px);transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.drive-glass-btn:hover{transform:translateY(-2px);border-color:#54f0ff;background:#0b2446ed;box-shadow:0 0 24px #21dcff35}
+.drive-glass-btn.primary{color:#06101c;background:linear-gradient(100deg,#64efff,#8b8bff);border-color:transparent;box-shadow:0 0 28px #34dcff45}
+.drive-portal-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.portal-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);min-width:112px;max-width:160px;padding:7px 10px;border:1px solid var(--portal-color,#59e9ff);border-radius:10px;background:linear-gradient(140deg,#040a20eb,#11102edb);color:#f5fbff;text-align:center;box-shadow:0 0 24px color-mix(in srgb,var(--portal-color,#59e9ff) 28%,transparent),inset 0 0 16px #ffffff08;backdrop-filter:blur(10px);font:700 9px/1.35 'Space Grotesk',sans-serif;letter-spacing:.13em;cursor:pointer;opacity:0;transition:opacity .18s,transform .18s,border-color .18s;white-space:normal}
+.portal-tag small{display:block;margin-top:3px;color:#93a8ce;font:500 7px 'JetBrains Mono',monospace;letter-spacing:.09em}
+.portal-tag.visible{opacity:1;pointer-events:auto}
+.portal-tag.near{transform:translate(-50%,-110%) scale(1.08);background:linear-gradient(140deg,#0c2440f2,#28134cf2);box-shadow:0 0 34px color-mix(in srgb,var(--portal-color,#59e9ff) 45%,transparent)}
+.drive-enter-prompt{position:absolute;left:50%;top:67%;transform:translate(-50%,0);padding:10px 17px;border:1px solid #7ef6ff80;border-radius:999px;background:#04091bdc;box-shadow:0 0 35px #35e6ff35;color:#eaffff;font:800 10px 'Space Grotesk';letter-spacing:.16em;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
+.drive-enter-prompt.show{opacity:1;transform:translate(-50%,-5px)}
+.drive-rail{position:absolute;left:50%;bottom:clamp(16px,3%,32px);transform:translateX(-50%);display:flex;gap:8px;max-width:94%;overflow-x:auto;padding:7px;scrollbar-width:none;pointer-events:auto}
+.drive-rail::-webkit-scrollbar{display:none}
+.drive-rail button{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:9px 12px;border:1px solid #8ebffb38;border-radius:11px;background:linear-gradient(145deg,#07132be8,#100b2be8);color:#dbeaff;box-shadow:0 8px 22px #0005;backdrop-filter:blur(14px);font:700 8px 'Space Grotesk';letter-spacing:.1em;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.drive-rail button i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;color:#06101c;background:var(--portal-color,#5beaff);font-style:normal;font-size:12px}
+.drive-rail button:hover,.drive-rail button.active{transform:translateY(-4px);border-color:var(--portal-color,#5beaff);box-shadow:0 0 24px color-mix(in srgb,var(--portal-color,#5beaff) 25%,transparent)}
+.drive-bottom-hint{position:absolute;left:clamp(14px,2.5%,34px);bottom:clamp(18px,3.4%,36px);display:flex;flex-direction:column;gap:5px;color:#8da8d7;font:600 8px/1.5 'JetBrains Mono',monospace;letter-spacing:.08em}
+.drive-bottom-hint b{color:#e9faff}
+.drive-mobile-controls{display:none;position:absolute;left:15px;right:15px;bottom:88px;justify-content:space-between;align-items:end;pointer-events:none}
+.drive-pad{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:5px;pointer-events:auto}
+.drive-pad button,.drive-mobile-actions button{width:42px;height:42px;border:1px solid #9befff55;border-radius:13px;background:#06132bd9;color:#eafaff;font-size:17px;backdrop-filter:blur(10px);box-shadow:0 5px 15px #0005;touch-action:none}
+.drive-pad [data-drive-key=forward]{grid-column:2;grid-row:1}.drive-pad [data-drive-key=left]{grid-column:1;grid-row:2}.drive-pad [data-drive-key=back]{grid-column:2;grid-row:2}.drive-pad [data-drive-key=right]{grid-column:3;grid-row:2}
+.drive-mobile-actions{display:flex;gap:7px;pointer-events:auto}.drive-mobile-actions button{font-size:9px;width:auto;padding:0 11px;font-weight:800;letter-spacing:.06em}
+.drive-mobile-actions button[data-drive-key=boost]{border-color:#ff82dc88;color:#ffdafa}
+.portal-help{position:absolute;right:clamp(16px,2.5%,34px);bottom:clamp(18px,3.4%,36px);color:#92a9d6;font:600 8px 'JetBrains Mono',monospace;letter-spacing:.12em;text-align:right}
+.portal-help b{color:#dffcff}
+.hero-under{max-width:1640px;color:#a7b9df}
+.hero-under>span:nth-child(2){color:#d8dcff}
+@keyframes drivePulse{50%{opacity:.4;transform:scale(.75)}}
+@media(max-width:760px){
+ .hero{padding:0 0 0}
+ .hero-topline{padding:0 14px;margin:8px auto 7px;font-size:7px;letter-spacing:.12em}
+ .hero-stage{width:min(100%,calc(88svh * 9 / 16));height:min(88svh,900px);min-height:560px;max-height:900px;aspect-ratio:9/16;border-radius:0 0 19px 19px;border-left:0;border-right:0}
+ .hero-image-layer{opacity:.15;object-position:52% center}
+ .hero-vignette{background:linear-gradient(180deg,rgba(3,5,22,.72),rgba(3,5,22,.12) 36%,rgba(3,5,22,.38) 70%,rgba(3,5,22,.85))}
+ .drive-top-left{left:16px;top:17px;max-width:75%}
+ .drive-title{font-size:clamp(32px,11vw,51px);margin-top:8px}
+ .drive-subtitle{font-size:9px;max-width:29ch;margin-top:7px}
+ .drive-eyebrow{font-size:7px;letter-spacing:.16em}
+ .drive-top-right{right:12px;top:132px}
+ .drive-status-card{min-width:114px;padding:7px 9px;border-radius:10px}
+ .drive-status-card small{font-size:6px}.drive-status-card b{font-size:9px}.drive-status-row{font-size:6px;gap:7px}
+ .drive-actions{gap:5px;flex-direction:column;align-items:flex-end}
+ .drive-glass-btn{font-size:6px;padding:7px 9px}
+ .drive-rail{bottom:17px;max-width:96%;gap:5px;padding:5px}
+ .drive-rail button{padding:7px 8px;font-size:7px;border-radius:9px;gap:6px}
+ .drive-rail button i{width:19px;height:19px;font-size:10px}
+ .drive-bottom-hint{display:none}
+ .portal-help{display:none}
+ .drive-mobile-controls{display:flex;bottom:74px}
+ .drive-pad{grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px;gap:4px}
+ .drive-pad button,.drive-mobile-actions button{width:36px;height:36px;border-radius:11px;font-size:14px}
+ .drive-mobile-actions{flex-direction:column}
+ .drive-mobile-actions button{width:52px;padding:0 5px;font-size:7px}
+ .portal-tag{min-width:90px;padding:6px 7px;font-size:7px}
+ .portal-tag small{font-size:6px}
+ .hero-under{padding:6px 14px;flex-wrap:wrap;font-size:7px}
+ .hero-under .hero-coordinates{display:none}
+}
+@media(max-width:380px){.drive-top-right{display:none}.drive-top-left{max-width:88%}.drive-rail button{font-size:6px;padding:6px}.drive-mobile-controls{bottom:69px}}
+@media(prefers-reduced-motion:reduce){.drive-eyebrow i{animation:none}.drive-rail button,.portal-tag{transition:none}}
+
+/* ===== GITI FLIGHT EXPERIENCE UPGRADE ===== */
+.drive-vehicle-picker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:14px;max-width:480px;pointer-events:auto}
+.picker-label{width:100%;color:#9eb8e3;font:700 8px 'JetBrains Mono',monospace;letter-spacing:.2em;text-shadow:0 2px 12px #000}
+.drive-vehicle-picker button{position:relative;min-width:92px;display:grid;grid-template-columns:25px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:7px;padding:7px 10px;border:1px solid rgba(125,190,255,.26);border-radius:12px;background:linear-gradient(145deg,rgba(5,13,37,.86),rgba(29,15,61,.78));color:#d9e8ff;text-align:left;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 7px 20px #0004;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.drive-vehicle-picker button:hover{transform:translateY(-3px);border-color:#65efff;box-shadow:0 10px 26px #19cfff22}
+.drive-vehicle-picker button.active{border-color:#5beaff;background:linear-gradient(145deg,rgba(18,77,116,.9),rgba(57,28,103,.88));box-shadow:0 0 0 1px #5beaff44,0 0 24px #23dfff35,inset 0 0 20px #5beaff12}
+.drive-vehicle-picker button i{grid-row:1/3;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(145deg,#64f0ff,#9a73ff);color:#071124;font-style:normal;font-size:16px;text-shadow:none}
+.drive-vehicle-picker button b{font:800 9px 'Space Grotesk',sans-serif;letter-spacing:.13em;color:#fff}
+.drive-vehicle-picker button small{font:600 6px 'JetBrains Mono',monospace;letter-spacing:.09em;color:#94b2dc}
+.drive-vehicle-picker button.active:after{content:'SELECTED';position:absolute;right:7px;top:-7px;padding:2px 5px;border-radius:99px;background:#62f5ed;color:#061323;font:800 5px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.drive-assists{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.assist-btn.active{border-color:#5dffcf;background:linear-gradient(100deg,#123f45dd,#101f3add);color:#baffeb;box-shadow:0 0 18px #3cffc833}
+.drive-mobile-controls button.active{background:linear-gradient(135deg,#1a7290,#593b99);border-color:#8af8ff;box-shadow:0 0 18px #36dfff77}
+.giti-warp-screen{position:fixed;z-index:999;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(circle at center,rgba(12,24,68,.2),rgba(2,4,19,.98) 68%);transition:opacity .22s,visibility .22s;--warp-color:#43eaff}
+.giti-warp-screen.active{opacity:1;visibility:visible}
+.warp-stars{position:absolute;inset:-40%;background-image:radial-gradient(circle,#dffcff 0 1px,transparent 1.7px),radial-gradient(circle,#a987ff 0 1px,transparent 1.7px),radial-gradient(circle,#fff 0 1px,transparent 1.8px);background-size:45px 45px,73px 73px,119px 119px;background-position:0 0,20px 10px,52px 43px;animation:warpStarRush .72s linear infinite;opacity:.7}
+.warp-ring{position:absolute;width:min(56vw,560px);aspect-ratio:1;border:2px solid var(--warp-color);border-radius:50%;box-shadow:0 0 34px var(--warp-color),inset 0 0 45px color-mix(in srgb,var(--warp-color) 35%,transparent);transform:scale(.08) rotate(0);opacity:0}
+.warp-ring-a{animation:warpOpen .82s cubic-bezier(.16,.8,.2,1) forwards}
+.warp-ring-b{width:min(42vw,420px);border-style:dashed;border-width:1px;animation:warpOpen .82s .07s cubic-bezier(.16,.8,.2,1) forwards,warpSpin 2.8s linear infinite}
+.warp-core{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px white,0 0 55px var(--warp-color),0 0 115px var(--warp-color);animation:warpCore .82s ease-out forwards}
+.warp-copy{position:absolute;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-shadow:0 2px 15px #000}
+.warp-copy small{color:var(--warp-color);font:700 8px 'JetBrains Mono',monospace;letter-spacing:.26em}
+.warp-copy b{font:800 clamp(20px,4vw,38px) 'Space Grotesk',sans-serif;letter-spacing:.07em;color:#fff}
+.warp-copy span{color:#b3c8ec;font:600 7px 'JetBrains Mono',monospace;letter-spacing:.3em}
+.hero-stage.portal-departure #gitiDriveCanvas{filter:brightness(1.5) saturate(1.5) blur(1px);transform:scale(1.08);transition:filter .7s,transform .7s}
+.portal-arrival{animation:portalArrival .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes warpStarRush{to{transform:translate3d(0,0,0) scale(1.35)}from{transform:translate3d(14%,8%,0) scale(.82)}}
+@keyframes warpOpen{0%{transform:scale(.06) rotate(-45deg);opacity:0}18%{opacity:1}100%{transform:scale(1.2) rotate(26deg);opacity:.92}}
+@keyframes warpSpin{to{transform:scale(1.15) rotate(360deg)}}
+@keyframes warpCore{0%{transform:scale(.1);opacity:.2}45%{transform:scale(5);opacity:1}100%{transform:scale(65);opacity:0}}
+@keyframes portalArrival{0%{filter:brightness(1.8) saturate(1.5);transform:translateY(18px) scale(.985)}100%{filter:none;transform:none}}
+@media(max-width:760px){
+ .drive-vehicle-picker{gap:5px;margin-top:10px;max-width:100%}
+ .picker-label{font-size:6px;letter-spacing:.14em}
+ .drive-vehicle-picker button{min-width:76px;grid-template-columns:20px 1fr;column-gap:5px;padding:6px 7px;border-radius:9px}
+ .drive-vehicle-picker button i{width:20px;height:20px;font-size:13px}
+ .drive-vehicle-picker button b{font-size:7px}.drive-vehicle-picker button small{font-size:5px}
+ .drive-vehicle-picker button.active:after{font-size:4px;right:4px;top:-6px}
+ .drive-top-left{max-width:88%}
+ .drive-top-right{top:auto;bottom:152px;right:12px}
+ .drive-status-card{display:none}
+ .drive-actions{flex-direction:row;flex-wrap:wrap;max-width:230px;justify-content:flex-end}
+ .drive-assists{max-width:230px}
+ .drive-glass-btn{font-size:6px}
+ .drive-rail{bottom:12px;z-index:9}
+ .drive-mobile-controls{bottom:70px}
+ .warp-copy{bottom:18%}.warp-copy small{font-size:6px}.warp-copy span{font-size:5px}
+}
+@media(max-width:420px){
+ .drive-top-left{max-width:calc(100% - 18px)}
+ .drive-subtitle{max-width:34ch;font-size:8px}
+ .drive-top-right{top:auto;bottom:152px;right:10px;align-items:flex-end}
+ .drive-actions{max-width:180px}
+ .drive-assists{max-width:180px}
+ .drive-vehicle-picker button{min-width:69px}
+ .drive-rail button{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.warp-stars,.warp-ring,.warp-core{animation:none!important}.giti-warp-screen{transition:none}.portal-arrival{animation:none}}
+
+/* cinematic flight: additional depth, active selection and viewport-level warp */
+.drive-vehicle-picker button{overflow:visible}
+.drive-vehicle-picker button:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.13) 45%,transparent 68%);transform:translateX(-130%);transition:transform .65s}
+.drive-vehicle-picker button:hover:before,.drive-vehicle-picker button.active:before{transform:translateX(130%)}
+.drive-rail button:active,.drive-mobile-controls button:active{transform:scale(.94)}
+.giti-warp-screen{backdrop-filter:blur(2px)}
+.giti-warp-screen.active .warp-copy{animation:warpCopyIn .38s .2s both}
+@keyframes warpCopyIn{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:760px){.giti-warp-screen .warp-ring{width:78vw}.giti-warp-screen .warp-ring-b{width:60vw}}
+
+/* ===== ALWAYS-VISIBLE FLIGHT CRAFT LAYER ===== */
+.drive-craft-visual{position:absolute;z-index:5;left:63%;top:54%;width:min(57%,780px);aspect-ratio:760/480;transform:translate(-50%,-38%) translate3d(var(--craft-drift-x,0px),var(--craft-lift,0px),0) rotateX(var(--craft-pitch,0deg)) rotateY(var(--craft-bank,0deg));transform-style:preserve-3d;perspective:900px;pointer-events:none;filter:drop-shadow(0 26px 35px rgba(0,0,0,.48));animation:craftFloat 5.2s ease-in-out infinite;will-change:transform;}
+.drive-craft-visual:before{content:"";position:absolute;inset:15% 11% 1%;border-radius:50%;background:radial-gradient(ellipse,rgba(49,226,255,.16),rgba(129,75,255,.08) 42%,transparent 72%);filter:blur(16px);transform:rotateX(68deg);}
+.craft-aura{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 62%,rgba(53,217,255,.16),transparent 56%);mix-blend-mode:screen;animation:craftAura 3.2s ease-in-out infinite;}
+.craft-svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 13px rgba(61,225,255,.23));}
+.craft-model{display:none;transform-origin:50% 52%;}
+.craft-model.active{display:block;animation:craftModelEnter .75s cubic-bezier(.16,.85,.2,1) both;}
+.craft-jet.active{animation:craftModelEnter .75s cubic-bezier(.16,.85,.2,1) both,jetMicroRoll 7s ease-in-out infinite 0.75s;}
+.craft-ufo.active{animation:craftModelEnter .75s cubic-bezier(.16,.85,.2,1) both,ufoHover 3.8s ease-in-out infinite .75s;}
+.craft-glider.active{animation:craftModelEnter .75s cubic-bezier(.16,.85,.2,1) both,gliderBank 6s ease-in-out infinite .75s;}
+.jet-thrust{transform-origin:50% 65%;animation:thrustPulse .16s ease-in-out infinite alternate;}
+.ufo-lights{animation:ufoLights 1.4s steps(2,end) infinite;}
+.ufo-beam{animation:beamPulse 2.4s ease-in-out infinite;transform-origin:50% 50%;}
+.craft-nameplate{position:absolute;right:4%;bottom:16%;display:flex;flex-direction:column;gap:3px;padding:8px 12px;border:1px solid rgba(75,230,255,.24);border-radius:9px;background:linear-gradient(120deg,rgba(5,14,39,.84),rgba(28,12,57,.7));backdrop-filter:blur(10px);box-shadow:0 10px 24px #0005;text-align:right;}
+.craft-nameplate b{font:800 9px 'Space Grotesk',sans-serif;letter-spacing:.18em;color:#efffff;text-shadow:0 0 12px #32e7ff66;}
+.craft-nameplate span{font:600 6px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#94bce0;}
+.craft-engine-readout{position:absolute;left:8%;bottom:19%;display:flex;align-items:center;gap:7px;color:#8fb6d8;font:700 6px 'JetBrains Mono',monospace;letter-spacing:.16em;}
+.craft-engine-readout i{width:6px;height:6px;border-radius:50%;background:#61ffcf;box-shadow:0 0 12px #61ffcf;animation:drivePulse 1s infinite;}
+.drive-world-beacons{position:absolute;z-index:3;inset:0;pointer-events:none;}
+.world-beacon{position:absolute;width:74px;height:74px;border:1px solid var(--beacon,#45eaff);border-radius:50%;background:radial-gradient(circle,rgba(13,28,69,.9),rgba(4,9,29,.45) 64%,transparent 70%);color:#eaffff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 0 19px color-mix(in srgb,var(--beacon) 28%,transparent),inset 0 0 22px color-mix(in srgb,var(--beacon) 18%,transparent);pointer-events:auto;cursor:pointer;animation:beaconDrift 4.5s ease-in-out infinite;transition:transform .25s,box-shadow .25s;}
+.world-beacon:before,.world-beacon:after{content:"";position:absolute;inset:-9px;border:1px solid color-mix(in srgb,var(--beacon) 65%,transparent);border-radius:50%;transform:rotateX(64deg) rotateZ(-20deg);animation:beaconSpin 12s linear infinite;}
+.world-beacon:after{inset:-16px;border-style:dashed;opacity:.5;animation:beaconSpin 18s linear infinite reverse;}
+.world-beacon i{font-style:normal;font-size:23px;line-height:1;text-shadow:0 0 17px var(--beacon);}
+.world-beacon b{font:800 6px 'JetBrains Mono',monospace;letter-spacing:.13em;margin-top:3px;color:#d9ecff;}
+.world-beacon:hover{transform:scale(1.16);box-shadow:0 0 34px color-mix(in srgb,var(--beacon) 48%,transparent),inset 0 0 30px color-mix(in srgb,var(--beacon) 25%,transparent);}
+.beacon-audio{--beacon:#32e7ff;left:43%;top:22%;animation-delay:-.5s;}
+.beacon-games{--beacon:#ff53d7;left:78%;top:34%;animation-delay:-1.6s;}
+.beacon-motion{--beacon:#65ffd0;left:34%;top:55%;animation-delay:-2.2s;}
+.beacon-music{--beacon:#b477ff;left:88%;top:62%;animation-delay:-.9s;}
+.beacon-partners{--beacon:#f8d36f;left:66%;top:15%;animation-delay:-2.8s;}
+.drive-top-left,.drive-top-right{z-index:8;}
+.drive-rail{z-index:10;}
+.drive-mobile-controls{z-index:11;}
+@keyframes craftFloat{0%,100%{margin-top:0}50%{margin-top:-13px}}
+@keyframes craftAura{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes craftModelEnter{0%{opacity:0;transform:translateY(38px) scale(.72) rotateX(22deg);filter:blur(8px)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}}
+@keyframes jetMicroRoll{0%,100%{rotate:0deg}50%{rotate:1.2deg}}
+@keyframes ufoHover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@keyframes gliderBank{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1.8deg) translateY(-9px)}}
+@keyframes thrustPulse{from{opacity:.62;transform:scaleY(.9)}to{opacity:1;transform:scaleY(1.13)}}
+@keyframes ufoLights{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes beamPulse{0%,100%{opacity:.07;transform:scaleY(.9)}50%{opacity:.24;transform:scaleY(1.08)}}
+@keyframes beaconDrift{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@keyframes beaconSpin{to{rotate:360deg}}
+@media(max-width:760px){
+ .drive-craft-visual{left:50%;top:56%;width:min(97%,540px);max-height:47%;transform:translate(-50%,-32%) translate3d(var(--craft-drift-x,0px),var(--craft-lift,0px),0) rotateX(var(--craft-pitch,0deg)) rotateY(var(--craft-bank,0deg));}
+ .craft-nameplate{right:1%;bottom:8%;padding:6px 8px}.craft-nameplate b{font-size:7px}.craft-nameplate span{font-size:5px}.craft-engine-readout{left:2%;bottom:11%;font-size:5px}
+ .world-beacon{width:52px;height:52px}.world-beacon i{font-size:17px}.world-beacon b{font-size:5px}
+ .beacon-audio{left:10%;top:53%}.beacon-games{left:auto;right:9%;top:43%}.beacon-motion{left:6%;top:28%}.beacon-music{left:auto;right:7%;top:67%}.beacon-partners{left:52%;top:19%;}
+}
+@media(max-width:420px){.drive-craft-visual{top:57%;width:100%;}.drive-craft-visual:before{inset:25% 8% 0}.world-beacon{width:43px;height:43px}.world-beacon i{font-size:14px}.world-beacon b{font-size:4px}.beacon-audio{left:4%;top:54%}.beacon-games{right:3%;top:43%}.beacon-motion{left:4%;top:28%}.beacon-music{right:2%;top:66%}.beacon-partners{left:50%;top:17%;}}
+@media(prefers-reduced-motion:reduce){.drive-craft-visual,.craft-model,.jet-thrust,.ufo-lights,.ufo-beam,.world-beacon,.world-beacon:before,.world-beacon:after{animation:none!important}}
+
+
+/* ===== GITI CRAFT REFINEMENT / COMPACT CINEMATIC FLIGHT ===== */
+.drive-craft-visual{
+  left:61% !important;
+  top:59% !important;
+  width:clamp(210px,25vw,370px) !important;
+  max-width:32% !important;
+  aspect-ratio:auto !important;
+  height:auto !important;
+  transform:translate(-50%,-50%) translate3d(var(--craft-drift-x,0px),var(--craft-lift,0px),0) rotateX(var(--craft-pitch,0deg)) rotateZ(var(--craft-bank,0deg)) !important;
+  perspective:1100px;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.42));
+  animation:craftCruiseFloat 5.8s ease-in-out infinite !important;
+  will-change:transform;
+  z-index:6;
+}
+.drive-craft-visual:before{
+  inset:34% 17% 2% !important;
+  background:radial-gradient(ellipse,rgba(52,224,255,.13),rgba(134,74,255,.065) 43%,transparent 73%) !important;
+  filter:blur(19px) !important;
+}
+.craft-aura{
+  inset:18% 8% 0 !important;
+  background:radial-gradient(ellipse at 50% 68%,rgba(53,217,255,.11),rgba(129,75,255,.055) 43%,transparent 70%) !important;
+  animation:craftAura 4.2s ease-in-out infinite !important;
+}
+.craft-stage-sheen{
+  position:absolute;inset:23% 10% 12%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(35,203,255,.075),transparent 68%);
+  filter:blur(13px);opacity:.85;
+}
+.craft-model{
+  display:none !important;
+  position:relative;
+  width:100%;height:auto;max-height:100%;
+  object-fit:contain;overflow:visible;
+  transform-origin:50% 55%;
+  filter:drop-shadow(0 7px 10px rgba(19,31,86,.48)) drop-shadow(0 0 9px rgba(47,220,255,.18));
+  user-select:none;-webkit-user-drag:none;
+}
+.craft-model.active{display:block !important;}
+.craft-jet.active{animation:jetGlide 6.4s ease-in-out infinite;}
+.craft-ufo.active{animation:ufoHoverRefined 4.2s ease-in-out infinite;}
+.craft-glider.active{animation:gliderSail 7.2s ease-in-out infinite;}
+.drive-craft-visual.boosting .craft-model.active{
+  filter:drop-shadow(0 9px 13px rgba(20,30,95,.5)) drop-shadow(0 0 19px rgba(47,220,255,.58)) brightness(1.12) saturate(1.18);
+}
+.drive-craft-visual.boosting:after{
+  content:"";position:absolute;z-index:-1;left:15%;right:15%;bottom:16%;height:13%;border-radius:50%;
+  background:linear-gradient(90deg,transparent,rgba(47,224,255,.2),rgba(176,82,255,.2),transparent);
+  filter:blur(15px);animation:boostWake .28s ease-in-out infinite alternate;
+}
+.craft-nameplate{
+  right:-2% !important;bottom:7% !important;
+  padding:6px 9px !important;
+  border-radius:8px !important;
+  background:rgba(5,12,35,.76) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.22) !important;
+}
+.craft-nameplate b{font-size:8px !important;letter-spacing:.14em !important;}
+.craft-nameplate span{font-size:5px !important;}
+.craft-engine-readout{left:1% !important;bottom:9% !important;font-size:5px !important;opacity:.8;}
+@keyframes craftCruiseFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+@keyframes jetGlide{0%,100%{transform:translateY(0) rotate(-.6deg) scale(1)}50%{transform:translateY(-5px) rotate(.65deg) scale(1.012)}}
+@keyframes ufoHoverRefined{0%,100%{transform:translateY(0) rotate(-.8deg) scale(1)}50%{transform:translateY(-9px) rotate(.8deg) scale(1.018)}}
+@keyframes gliderSail{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-8px) rotate(1.1deg) scale(1.01)}}
+@keyframes boostWake{from{opacity:.42;transform:scaleX(.82)}to{opacity:1;transform:scaleX(1.12)}}
+@media(max-width:760px){
+ .drive-craft-visual{
+   left:51% !important;top:59% !important;
+   width:min(61vw,245px) !important;max-width:65% !important;
+   transform:translate(-50%,-50%) translate3d(var(--craft-drift-x,0px),var(--craft-lift,0px),0) rotateX(var(--craft-pitch,0deg)) rotateZ(var(--craft-bank,0deg)) !important;
+ }
+ .craft-nameplate{right:-2% !important;bottom:1% !important;padding:4px 6px !important;}
+ .craft-nameplate b{font-size:6px !important;}
+ .craft-nameplate span{font-size:4px !important;}
+ .craft-engine-readout{display:none !important;}
+}
+@media(max-width:420px){
+ .drive-craft-visual{width:min(59vw,215px) !important;left:50% !important;top:59% !important;}
+ .craft-nameplate{display:none !important;}
+}
+@media(prefers-reduced-motion:reduce){.drive-craft-visual,.craft-model.active,.drive-craft-visual.boosting:after{animation:none !important;}}
+
+
+/* ===== REAL-TIME WEBGL CRAFT + DIMENSION TRANSITIONS ===== */
+#gitiDriveCanvas{transition:filter 1.1s cubic-bezier(.2,.8,.2,1);}
+.hero-stage.portal-departure #gitiDriveCanvas{filter:brightness(1.85) saturate(1.65) contrast(1.08) blur(2px);}
+.craft-mesh-status{position:absolute;left:8%;top:10%;color:rgba(134,228,255,.62);font:700 6px 'JetBrains Mono',monospace;letter-spacing:.2em;text-shadow:0 0 12px rgba(48,220,255,.36);white-space:nowrap;}
+.drive-craft-visual{background:radial-gradient(ellipse at 50% 56%,rgba(44,211,255,.075),transparent 68%);}
+.hero-stage.portal-departure .drive-world-beacons{filter:blur(1px) brightness(1.5);transform:scale(1.035);transition:filter .7s,transform .7s;}
+.portal-arrival{animation:dimensionArrival 1.25s cubic-bezier(.16,.84,.22,1) both;}
+@keyframes dimensionArrival{0%{filter:brightness(1.9) saturate(1.6);transform:translateY(12px) scale(.985)}45%{filter:brightness(1.35) saturate(1.25)}100%{filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#gitiDriveCanvas,.hero-stage.portal-departure #gitiDriveCanvas,.portal-arrival{transition:none!important;animation:none!important;filter:none!important;}}
+
+.drive-craft-visual:not(.fallback) .craft-model{display:none!important}
+.drive-craft-visual.fallback .craft-model.active{display:block!important}
+.drive-craft-visual.fallback .craft-mesh-status{display:none}
