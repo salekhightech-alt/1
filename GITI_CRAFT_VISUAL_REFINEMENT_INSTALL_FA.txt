@@ -1,0 +1,9 @@
+GITI CRAFT VISUAL REFINEMENT — INSTALLATION
+
+This patch replaces the oversized inline craft drawings with three independent transparent, high-detail craft renders and a smaller responsive flight layout. The 3D world / portals are retained. The selected craft reacts to the flight engine's position, pitch, bank and boost state.
+
+Install: upload the patch contents into public_html and overwrite the matching files. Do not delete the existing games, music, partners, or technology folders. Clear cache with Ctrl+F5.
+
+Files: index.html, assets/giti-world.css, assets/giti-world.js, assets/craft-jet.webp, assets/craft-ufo.webp, assets/craft-glider.webp.
+
+The flight starts with gentle auto-cruise. Turn AUTO FLY off for manual steering. Controls: WASD / arrows, Shift boost, Space hop, E enter portal; touch buttons on mobile.

@@ -1,0 +1,26 @@
+ISALEK.IR · ORBITAL TEHRAN MUSIC STUDIO
+
+UPLOAD
+1) Upload the complete contents of this package directly into public_html (merge with the existing site).
+2) Keep the music folder beside index.html.
+3) The music studio URL is https://isalek.ir/music/
+4) Mobile preset: https://isalek.ir/music/?format=reel (9:16, 1080x1920).
+5) PC preset: https://isalek.ir/music/?format=land (16:9, 1920x1080).
+
+USING THE STUDIO
+- Load an audio file (MP3/WAV/FLAC/M4A/OGG). Files are processed locally in the browser.
+- Choose MOBILE 9:16 or PC 16:9 using the visible buttons.
+- Customize title, artist, palette, scene layers, captions and export settings.
+- Press Record, play the track through the visualizer, then Download video.
+- Browser recording exports MP4 when supported; otherwise it exports WebM.
+- Save cover PNG downloads a matching still image.
+
+RECOMMENDED PUBLISHING
+- 9:16: Instagram Reels, Instagram Stories, TikTok and YouTube Shorts.
+- 9:16, 3-8 seconds: Spotify Canvas (make a separate short loop; Canvas is not a full music video).
+- 16:9: YouTube full-length visualizer, website player, desktop presentations and TV playback.
+
+NOTES
+- For microphone/camera features, use HTTPS and grant browser permissions only when needed.
+- Recording support depends on the browser. If MediaRecorder is unavailable, use a supported desktop browser such as current Chrome or Edge.
+- The 432/528/etc. ambience on the main site is frequency-inspired sound design, not a medical treatment or proven therapeutic intervention.

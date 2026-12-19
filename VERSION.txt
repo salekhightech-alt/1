@@ -1,0 +1,4 @@
+ISALEK 3D UNIVERSE v5.0 — ISATIS RELIC EXPERIENCE
+Base: v4 FIXED
+New: Multi-world color grading, SFX toggle, playable Beat Forge rhythm microgame, procedural 3D Isatis relic vault, local demo unlock code.
+Important: Demo access code is front-end only; real purchase gating requires server-side order/code validation.

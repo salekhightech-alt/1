@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isalek.ir/sitemap.xml

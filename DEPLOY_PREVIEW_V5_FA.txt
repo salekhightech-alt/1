@@ -1,0 +1,18 @@
+انتشار آزمایشی v5 روی isalek.ir
+
+۱) از cPanel > File Manager وارد public_html شو.
+۲) پوشه preview-v5 بساز.
+۳) فایل ISALEK_3D_UNIVERSE_v5.zip را داخل preview-v5 آپلود و Extract کن.
+۴) آدرس https://isalek.ir/preview-v5/ را باز کن.
+۵) برای فعال‌کردن صدا روی SFX OFF کلیک کن.
+۶) در PLAY، بازی BEAT FORGE را اجرا کن.
+۷) به ISATIS RELIC VAULT برو و کد آزمایشی ISATIS-001 را وارد کن. اثر سه‌بعدی باید ظاهر شود؛ با Drag بچرخانش.
+۸) روی موبایل هم اسکرول، پدهای بازی و چرخاندن مجسمه را تست کن.
+
+اگر نتیجه مورد تأیید بود:
+- از index.html فعلی public_html کپی بگیر.
+- index.html نسخه v5 را در ریشه جایگزین کن.
+- پوشه isalek-v4 نسخه جدید را در ریشه آپلود کن.
+- پوشه‌های vst, games, partners, assets فعلی و .htaccess را حذف یا جایگزین نکن.
+
+سیستم قفل محصول هنوز نمایشی است؛ کد ISATIS-001 داخل JavaScript قرار دارد. برای فروش واقعی باید اعتبارسنجی کد و سفارش با API سمت سرور انجام شود.

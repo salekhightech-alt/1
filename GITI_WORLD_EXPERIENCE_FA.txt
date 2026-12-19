@@ -1,0 +1,77 @@
+ISALEK.IR — GITI UNIVERSE / IMMERSIVE WORLD BUILD
+SALEK HIGHTECH · INTERACTIVE 3D PORTAL DRIVE
+
+WHAT CHANGED
+- The homepage hero is now an interactive WebGL world, not a static screenshot with hotspot overlays.
+- The world renderer is custom and dependency-free: no Three.js CDN or external 3D engine is required.
+- PC hero layout: 16:9. Mobile hero layout: 9:16 portrait.
+- A low-poly hovercraft can be driven through a Tehran-inspired night world with neon grid roads, towers, a distant planet and six portal gates.
+- Portals: GITI AUDIO, GITI GAMES, GITI MOTION LAB, ORBITAL TEHRAN, GLOBAL PARTNERS and ISATIS / COMMUNITY.
+- Portal nameplates are projected from their 3D world positions. Click a portal label, use the quick portal rail, or approach and press E.
+- Hyper Menu remains available from the header and the new 3D cockpit.
+- Existing VST, technology dossier, Games Center, all three game builds, multiplayer PHP relay / Node server, Orbital Tehran Music Studio and 20-company Partner Hub are preserved.
+
+CONTROLS — DESKTOP
+- W / Arrow Up: accelerate forward
+- S / Arrow Down: reverse / brake
+- A / D or Left / Right: steer
+- Shift: boost
+- Space: hop
+- E: enter the nearest portal when close
+- Click a projected portal nameplate or a bottom portal chip: enter that world
+- Mouse movement: look around slightly
+- Click and drag on the 3D scene: steer the view
+- Ctrl / Command + K: open the Hyper Menu
+- M while the scene is active: open the Hyper Menu
+- Gamepad: left stick to steer, right/vertical stick to accelerate, A to interact, B for boost
+
+CONTROLS — MOBILE
+- Use the on-screen directional pad, BOOST and ENTER controls.
+- Press TILT to request device-orientation permission, then gently tilt the phone to steer the view.
+- Device orientation is optional and only enabled after the visitor presses the button.
+- The layout switches to a tall 9:16 portrait stage on narrow screens.
+
+SOUND
+- The section-aware GITI soundscape remains available from the floating sound dock and the new cockpit SOUND button.
+- Sound starts only after a visitor action because browsers block autoplay audio by default.
+- Once enabled, the generated ambient music changes its base tones and note pattern as the visitor moves through Home, VST, Music, Games, Motion, Roadmap, Partners and Community.
+- The displayed 432 / 528 / 639 / 741 / 852 / 963 Hz references are artistic tuning choices, not medical or therapeutic claims.
+
+TECHNICAL NOTES
+- The 3D world is rendered with native WebGL and local JavaScript. No external 3D engine download is required.
+- If WebGL is unavailable or shader initialization fails, a lightweight canvas fallback draws the portal drive scene; the quick portal rail still works.
+- The vehicle uses basic inertial movement and portal proximity, not a full vehicle simulation or collision-physics game engine.
+- The page uses the existing local image assets and does not require a third-party image CDN.
+- The existing camera preview and technology page remain separate. This update does not claim that the homepage camera preview performs hand tracking.
+
+DEPLOYMENT
+1. Back up public_html before replacing any live files.
+2. Extract this ZIP on your computer.
+3. Upload the CONTENTS of the extracted folder directly into public_html, not the outer folder.
+4. Keep index.html, assets/, vst/, technology/, games/, music/, partners/ and .htaccess at the same level.
+5. Confirm these routes:
+   https://isalek.ir/
+   https://isalek.ir/vst/
+   https://isalek.ir/technology/
+   https://isalek.ir/games/
+   https://isalek.ir/music/
+   https://isalek.ir/partners/
+6. Use HTTPS. Motion / camera permissions require a secure context and explicit visitor permission.
+7. To start the ambient score, press SOUND once; thereafter the score changes with the active section.
+
+GAME SERVER
+- Shared hosting: games/the-50-lives/relay.php
+- VPS WebSocket server: games/the-50-lives/node-server/giti-server.js
+- The relay/server files are included but must be uploaded to the live host. This ZIP does not deploy them to cPanel or a VPS.
+
+STATUS / HONEST SCOPE
+- The site package is assembled locally and its HTML/JS/CSS syntax, ZIP integrity, key asset paths and main routes are checked locally.
+- It has not been uploaded to the user's hosting account from this workflow.
+- Browser-specific WebGL performance, mobile orientation permission, sound output, and actual multiplayer operation must still be checked on the live HTTPS domain and target devices.
+- GITI MOTHER remains the native VST product. Browser sound preview / ambient soundscape is not the VST DSP engine.
+- Wearables and advanced sensor fusion remain R&D / roadmap unless separately validated.
+
+FOUNDER
+ALI AGHAKOOCHAK · SALEK HIGHTECH
+https://isalek.ir
+ali.dante90@hotmail.com

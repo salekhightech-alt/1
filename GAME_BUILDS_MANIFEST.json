@@ -1,0 +1,23 @@
+[
+  {
+    "file": "games/the-50-lives/index.html",
+    "bytes": 15032186,
+    "sha256": "191c2d854ebd6a894a064524feaa26d9e25f1cbe31305da84f729a7e98ee90d5",
+    "source_filename": "giti_live (1).html",
+    "note": "relay.php is the default shared-hosting endpoint"
+  },
+  {
+    "file": "games/hanas-rhythm-of-giti/index.html",
+    "bytes": 39438,
+    "sha256": "5f700da80a5810296e628088a8f407f462da2961270e2c0e8581fcbd293014e1",
+    "source_filename": "deepseek_html_20261208_db6d19.html",
+    "note": ""
+  },
+  {
+    "file": "games/hanas-lost-dimension/index.html",
+    "bytes": 49973,
+    "sha256": "0ac73875b34a4061fe0a766eb12b926a28552d904fd1fed6058cccf6e290feb4",
+    "source_filename": "HANAS_GITI_UNIVERSE_10_STAGES_ONLINE4_v7.html",
+    "note": ""
+  }
+]
