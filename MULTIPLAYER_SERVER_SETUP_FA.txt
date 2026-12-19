@@ -1,0 +1,66 @@
+GITI UNIVERSE: THE 50 LIVES — ONLINE MULTIPLAYER DEPLOYMENT
+===========================================================
+
+WHAT WAS ADDED
+- Replaced games/the-50-lives/index.html with the newly supplied giti_live (1).html build.
+- Set the in-game server field default to relay.php (relative to this game folder).
+- Added games/the-50-lives/relay.php for cPanel/shared hosting (PHP 7.4+).
+- Added games/the-50-lives/node-server/ for VPS WebSocket hosting.
+- Updated games/index.html with instructions and a PHP relay health check.
+
+GAME URL
+https://isalek.ir/games/the-50-lives/
+
+OPTION A — CPANEL / SHARED HOSTING (RECOMMENDED FIRST)
+1. Upload the FULL website package contents into public_html.
+2. Confirm this exact file exists:
+   public_html/games/the-50-lives/relay.php
+3. Open this URL in a browser:
+   https://isalek.ir/games/the-50-lives/relay.php?health=1
+   Expected JSON includes: "ok":true
+4. Open the game. Start a run/level, then press P or F2 to open the multiplayer panel.
+5. Enter a player name and a room code (use the same room code on every device).
+6. Server field should be relay.php. Connect.
+7. Give friends this game URL and the exact same room code.
+
+The PHP relay holds temporary room state in the server's system temporary directory.
+Players expire after approximately six seconds without a poll. Maximum room size: four.
+This is a lightweight beta relay, not an authoritative game server. The supplied game
+synchronizes player presence/positions and attack events; it does not synchronize every
+world simulation variable or guarantee identical enemy/world state across clients.
+
+OPTION B — VPS / NODE.JS WEBSOCKET
+1. Copy games/the-50-lives/node-server/ to your VPS.
+2. Install Node.js 18+ and run:
+      npm install
+      PORT=8787 npm start
+3. Configure Nginx (inside the HTTPS server block for isalek.ir):
+      location /giti-ws {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 3600s;
+      }
+4. Keep the process alive with PM2 or systemd and confirm TLS is active.
+5. In the game's multiplayer panel, set Server to:
+      wss://isalek.ir/giti-ws
+6. All players use the same room code and WebSocket URL.
+
+IMPORTANT
+- Do NOT enter the VPS WebSocket URL unless the Node server and Nginx proxy are actually running.
+- cPanel shared hosting generally uses the PHP relay option; Node requires a VPS or a host
+  that explicitly supports persistent Node.js/WebSocket processes and proxy configuration.
+- HTTPS is required for browser access to secure WebSocket (wss) and reliable camera/device APIs.
+- Camera/microphone permissions are not needed for this game's multiplayer relay.
+- Use unique room codes; this beta server has no account login, password, moderation, persistence,
+  matchmaking, or anti-cheat. Do not use private personal information as a room code.
+- PHP health check verifies only that relay.php can execute. Test the room with two devices
+  and the same room code before announcing that multiplayer is live.
+- The server is included in the ZIP, but this package does NOT deploy it to your hosting account.
+
+FILES
+- relay.php: cPanel relay endpoint next to the game.
+- node-server/giti-server.js: optional Node WebSocket server for VPS.
+- node-server/package.json: Node dependency manifest.
