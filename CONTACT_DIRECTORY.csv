@@ -1,0 +1,64 @@
+﻿priority,company,id,contact_route,url_or_email,kind,detail,status
+1,Samsung Electronics / Samsung Next,samsung,Samsung Next — Pitch by email,mailto:pitch@samsungnext.com,email,ایمیل مستقیم رسمی برای معرفی شرکت و pitch سرمایه‌گذاری.,سرمایه‌گذاری: مسیر مستقیم pitch منتشر شده؛ توسعه فنی: فرم رسمی
+1,Samsung Electronics / Samsung Next,samsung,Samsung Next — Contact,https://www.samsungnext.com/contact,web,صفحه تماس رسمی سرمایه‌گذاری.,سرمایه‌گذاری: مسیر مستقیم pitch منتشر شده؛ توسعه فنی: فرم رسمی
+1,Samsung Electronics / Samsung Next,samsung,Samsung Health Partnerships — Contact form,https://developer.samsung.com/health/partnerships/contact-us,web,مسیر شراکت فنی در Health Sensor/Data SDK و دستگاه‌های پوشیدنی؛ ممکن است ورود لازم باشد.,سرمایه‌گذاری: مسیر مستقیم pitch منتشر شده؛ توسعه فنی: فرم رسمی
+1,Samsung Electronics / Samsung Next,samsung,Samsung Developer,https://developer.samsung.com/,web,مستندات و اکوسیستم توسعه موبایل و پوشیدنی.,سرمایه‌گذاری: مسیر مستقیم pitch منتشر شده؛ توسعه فنی: فرم رسمی
+2,Xiaomi,xiaomi,Xiaomi — Business Resources Partnership,mailto:xiaomi-bd@xiaomi.com,email,همکاری تجاری و منابع کسب‌وکار.,ایمیل‌های رسمی تجاری منتشر شده
+2,Xiaomi,xiaomi,Xiaomi IoT — Smart Hardware Partnership,mailto:miot-openhome@xiaomi.com,email,اتصال و همکاری سخت‌افزار هوشمند.,ایمیل‌های رسمی تجاری منتشر شده
+2,Xiaomi,xiaomi,Xiaomi Game Distribution Partnership,mailto:mi-gamebd@xiaomi.com,email,همکاری انتشار/توزیع بازی.,ایمیل‌های رسمی تجاری منتشر شده
+2,Xiaomi,xiaomi,Xiaomi App Store Business Cooperation,mailto:mib-bd-developer@xiaomi.com,email,همکاری تجاری فروشگاه اپلیکیشن.,ایمیل‌های رسمی تجاری منتشر شده
+2,Xiaomi,xiaomi,Xiaomi official contact page,https://www.mi.com/about/contact,web,صفحه رسمی تماس و فهرست مسیرهای تجاری.,ایمیل‌های رسمی تجاری منتشر شده
+2,Xiaomi,xiaomi,Xiaomi IoT Developer Platform,https://iot.mi.com/new/doc/home,web,پلتفرم توسعه و اتصال سخت‌افزار هوشمند.,ایمیل‌های رسمی تجاری منتشر شده
+3,Logitech G,logitech,Logitech G Developer Alliance,https://www.logitechg.com/en-us/programs/developer-alliance,web,برنامه رسمی ادغام بازی، پشتیبانی فنی و معرفی بازی‌های منتخب.,برنامه توسعه‌دهندگان و فرم فروش رسمی
+3,Logitech G,logitech,Logitech Partner Developer Lab,https://www.logitechg.com/en-us/programs/partner-developer-lab,web,منابع توسعه‌دهنده و فناوری شریک.,برنامه توسعه‌دهندگان و فرم فروش رسمی
+3,Logitech G,logitech,Logitech Business — Contact Sales,https://www.logitech.com/en-us/business/contact-b2b.html,web,فرم رسمی تماس فروش سازمانی.,برنامه توسعه‌دهندگان و فرم فروش رسمی
+3,Logitech G,logitech,Logitech G Contact,https://www.logitechg.com/en-us/contact,web,صفحه تماس و پشتیبانی Logitech G.,برنامه توسعه‌دهندگان و فرم فروش رسمی
+4,Microsoft / Xbox,xbox,ID@Xbox — Developer Program,https://www.xbox.com/en-US/developers/id,web,صفحه رسمی برنامه توسعه‌دهندگان مستقل Xbox.,مسیر رسمی onboarding توسعه‌دهنده بازی
+4,Microsoft / Xbox,xbox,Xbox Game Development Docs,https://docs.xbox.com/,web,مستندات فعلی توسعه Xbox و مسیر onboarding.,مسیر رسمی onboarding توسعه‌دهنده بازی
+4,Microsoft / Xbox,xbox,Microsoft Learn — ID@Xbox onboarding,https://learn.microsoft.com/en-us/gaming/game-publishing/onboarding/onboarding-submit-game-concept,web,راهنمای ثبت و ارسال اطلاعات بازی.,مسیر رسمی onboarding توسعه‌دهنده بازی
+5,Sony Interactive Entertainment / PlayStation,playstation,PlayStation Partners — Join,https://partners.playstation.net/,web,پورتال رسمی ثبت شریک، توسعه‌دهنده و ناشر.,پورتال رسمی ثبت شریک؛ ارتباط پس از ثبت‌نام
+5,Sony Interactive Entertainment / PlayStation,playstation,PlayStation Official Licensing,https://www.playstation.com/en-us/official-licensing-program/,web,مسیر رسمی بررسی محصولات و لوازم جانبی دارای مجوز.,پورتال رسمی ثبت شریک؛ ارتباط پس از ثبت‌نام
+5,Sony Interactive Entertainment / PlayStation,playstation,Sony Interactive — Showing Your Game,https://sonyinteractive.com/en/news/blog/showing-your-game-to-playstation/,web,راهنمای رسمی معرفی بازی به PlayStation.,پورتال رسمی ثبت شریک؛ ارتباط پس از ثبت‌نام
+6,Meta / Reality Labs,meta,Meta Horizon Start — Program & Apply,https://developers.meta.com/vr/resources/meta-start-developer-program/,web,اطلاعات برنامه و لینک ثبت درخواست. واجد شرایط بودن کشور را بررسی کن.,شتاب‌دهنده توسعه‌دهنده؛ محدودیت کشور واجد شرایط
+6,Meta / Reality Labs,meta,Meta Horizon Start — Application,https://developers.meta.com/vr/programs/start/apply/,web,فرم درخواست برنامه توسعه‌دهندگان.,شتاب‌دهنده توسعه‌دهنده؛ محدودیت کشور واجد شرایط
+6,Meta / Reality Labs,meta,Meta Horizon Developer Support,https://developers.meta.com/vr/support/,web,پشتیبانی و ثبت درخواست از Developer Dashboard.,شتاب‌دهنده توسعه‌دهنده؛ محدودیت کشور واجد شرایط
+7,NVIDIA / NVentures,nvidia,NVIDIA Inception — Apply,https://www.nvidia.com/en-us/startups/,web,درخواست عضویت رایگان برای شرکت‌های واجد شرایط.,برنامه رایگان با شرایط احراز؛ مسیر سرمایه‌گذاری جدا
+7,NVIDIA / NVentures,nvidia,NVIDIA Inception — Email,mailto:inceptionprogram@nvidia.com,email,ایمیل رسمی پرسش‌های برنامه Inception.,برنامه رایگان با شرایط احراز؛ مسیر سرمایه‌گذاری جدا
+7,NVIDIA / NVentures,nvidia,NVentures,https://www.nvidia.com/en-us/startups/nventures/,web,بازوی سرمایه‌گذاری خطرپذیر NVIDIA؛ معرفی با مسیر انتخابی خودشان.,برنامه رایگان با شرایط احراز؛ مسیر سرمایه‌گذاری جدا
+8,Qualcomm / Qualcomm Ventures,qualcomm,Qualcomm — Business / Sales Partnership Contact,https://www.qualcomm.com/support/contact/sales,web,مسیر رسمی برای مشارکت تجاری یا انجام کسب‌وکار با Qualcomm.,فرم رسمی شراکت تجاری؛ فرم pitch سرمایه‌گذاری عمومی پیدا نشد
+8,Qualcomm / Qualcomm Ventures,qualcomm,Qualcomm Contact Options,https://www.qualcomm.com/support/contact,web,صفحه رسمی انتخاب مسیر تماس.,فرم رسمی شراکت تجاری؛ فرم pitch سرمایه‌گذاری عمومی پیدا نشد
+8,Qualcomm / Qualcomm Ventures,qualcomm,Qualcomm Ventures Portfolio,https://www.qualcommventures.com/portfolio/,web,بررسی تمرکز و شرکت‌های سرمایه‌پذیر؛ این صفحه فرم pitch نیست.,فرم رسمی شراکت تجاری؛ فرم pitch سرمایه‌گذاری عمومی پیدا نشد
+9,Bose / Bose Ventures,bose,Bose Ventures — Contact / Funding Inquiry,https://bose.ventures/contact-us,web,فرم رسمی برای funding inquiry، ایده و ارتباط با Bose Ventures.,فرم رسمی که صراحتاً funding و ایده‌های جدید را می‌پذیرد
+9,Bose / Bose Ventures,bose,Bose Ventures,https://bose.ventures/,web,معرفی صندوق و حوزه فعالیت.,فرم رسمی که صراحتاً funding و ایده‌های جدید را می‌پذیرد
+10,Razer / zVentures,razer,Razer Contact Us — Sales & Marketing,https://www.razer.com/contact-us,web,صفحه رسمی تماس؛ از بخش Sales & Marketing مسیر مناسب را انتخاب کن.,تماس عمومی و فرم شریک؛ درخواست مستقیم سرمایه‌گذاری zVentures تأیید نشد
+10,Razer / zVentures,razer,Razer Gold — Partner Application,https://partners.gold.razer.com/en/join-us-now/,web,فرم همکاری محتوا، توزیع و کانال پرداخت در Razer Gold؛ با درخواست zVentures اشتباه نشود.,تماس عمومی و فرم شریک؛ درخواست مستقیم سرمایه‌گذاری zVentures تأیید نشد
+11,Google / Android XR,google,Android XR Developer Updates,https://developer.android.com/blog/posts/what-s-new-in-android-xr-tooling-engine-support-and-ecosystem-updates,web,منابع و به‌روزرسانی‌های رسمی توسعه Android XR.,مسیر فنی و اعتبار Cloud؛ نه تماس مستقیم سرمایه‌گذاری XR
+11,Google / Android XR,google,Google for Startups Cloud Program,https://cloud.google.com/startup,web,درخواست برنامه Cloud Credits و پشتیبانی فنی؛ واجد شرایط بودن بررسی شود.,مسیر فنی و اعتبار Cloud؛ نه تماس مستقیم سرمایه‌گذاری XR
+11,Google / Android XR,google,Google for Developers,https://developers.google.com/,web,پورتال رسمی مستندات و ابزارهای توسعه.,مسیر فنی و اعتبار Cloud؛ نه تماس مستقیم سرمایه‌گذاری XR
+12,Apple / visionOS / Apple Developer,apple,Apple Developer Support,https://developer.apple.com/support/,web,پشتیبانی رسمی برنامه‌نویسان، ابزارها و فناوری‌های Apple.,کانال توسعه‌دهنده؛ مسیر عمومی سرمایه‌گذاری استارتاپی پیدا نشد
+12,Apple / visionOS / Apple Developer,apple,Apple Contact,https://www.apple.com/contact/,web,مسیرهای رسمی تماس عمومی Apple و نمایندگی‌ها.,کانال توسعه‌دهنده؛ مسیر عمومی سرمایه‌گذاری استارتاپی پیدا نشد
+12,Apple / visionOS / Apple Developer,apple,Apple Developer — visionOS,https://developer.apple.com/visionos/,web,منابع توسعه برای spatial computing و visionOS.,کانال توسعه‌دهنده؛ مسیر عمومی سرمایه‌گذاری استارتاپی پیدا نشد
+13,Valve / Steam,valve,Steamworks Partner,https://partner.steamgames.com/,web,ثبت شریک و ابزارهای انتشار بازی روی Steam.,مسیر رسمی انتشار و پشتیبانی؛ نه سرمایه‌گذاری
+13,Valve / Steam,valve,Steamworks Contact,https://partner.steamgames.com/contact/,web,تماس با پشتیبانی توسعه‌دهندگان و ناشران Steam.,مسیر رسمی انتشار و پشتیبانی؛ نه سرمایه‌گذاری
+13,Valve / Steam,valve,Steamworks Contacting Valve Guide,https://partner.steamgames.com/doc/help/contact?l=english,web,راهنمای رسمی تیکت و پشتیبانی.,مسیر رسمی انتشار و پشتیبانی؛ نه سرمایه‌گذاری
+14,Garmin,garmin,Garmin Connect IQ SDK,https://developer.garmin.com/connect-iq/overview/,web,مستندات رسمی اپ‌ها، سنسورها و BLE.,SDK رسمی و ایمیل توسعه‌دهنده منتشر شده
+14,Garmin,garmin,Garmin Connect IQ Developer Email,mailto:ConnectIQ@garmin.com,email,ایمیل تیم توسعه‌دهندگان Connect IQ که در انجمن رسمی توسعه‌دهندگان منتشر شده.,SDK رسمی و ایمیل توسعه‌دهنده منتشر شده
+14,Garmin,garmin,Garmin Developer Forums,https://forums.garmin.com/developer/connect-iq/,web,انجمن رسمی پشتیبانی و پرسش‌های توسعه‌دهندگان.,SDK رسمی و ایمیل توسعه‌دهنده منتشر شده
+15,HTC VIVE,htc,VIVE Developer Partner — Apply,https://business.vive.com/us/isv/contact/,web,فرم رسمی ثبت علاقه‌مندی و درخواست شراکت توسعه‌دهنده.,فرم رسمی درخواست ISV / Developer Partner
+15,HTC VIVE,htc,VIVE Partner Program Overview,https://business.vive.com/us/partners/overview/,web,مزایا، پشتیبانی فنی، SDK و co-marketing.,فرم رسمی درخواست ISV / Developer Partner
+15,HTC VIVE,htc,VIVE Developer Portal,https://developer.vive.com/us/,web,منابع و ابزارهای توسعه VIVE.,فرم رسمی درخواست ISV / Developer Partner
+16,Epic Games / Unreal Engine,epic,Epic MegaGrants — Official Program & Timeline,https://www.unrealengine.com/megagrants?lang=en-US,web,شرایط و زمان‌بندی برنامه؛ چرخه دوم ۲۰۲۶ بسته شده است.,برنامه MegaGrants چرخه ۲۰۲۶ بسته شده؛ انتظار اطلاعیه چرخه بعدی
+16,Epic Games / Unreal Engine,epic,Unreal Engine,https://www.unrealengine.com/,web,موتور و منابع توسعه رسمی Epic.,برنامه MegaGrants چرخه ۲۰۲۶ بسته شده؛ انتظار اطلاعیه چرخه بعدی
+16,Epic Games / Unreal Engine,epic,Epic Developer Community,https://dev.epicgames.com/community/,web,منابع فنی و اجتماع توسعه‌دهندگان.,برنامه MegaGrants چرخه ۲۰۲۶ بسته شده؛ انتظار اطلاعیه چرخه بعدی
+17,Unity Technologies,unity,Unity — Request a Partner Evaluation,https://create.unity.com/contact-udp-partners,web,فرم رسمی درخواست ارزیابی شراکت.,فرم رسمی Partner Evaluation
+17,Unity Technologies,unity,Unity — Contact Sales,https://unity.com/contact-us,web,فرم رسمی ارتباط با فروش و راهکارهای Unity.,فرم رسمی Partner Evaluation
+17,Unity Technologies,unity,Unity for Humanity,https://unity.com/humanity,web,گرنت impact-driven؛ صفحه فعلی می‌گوید درخواست‌ها در ۲۰۲۷ دوباره باز می‌شوند.,فرم رسمی Partner Evaluation
+18,ASUS / Republic of Gamers (ROG),asus,ROG Dev Accelerator — Apply,https://rog.asus.com/content/rog-dev-accelerator/,web,فرم رسمی برنامه برای توسعه‌دهندگان مستقل بازی.,فرم رسمی ROG Dev Accelerator؛ انتخاب محدود
+18,ASUS / Republic of Gamers (ROG),asus,ASUS Partner Alliance,https://www.asus.com/us/site/partner-alliance-program/,web,برنامه کانال همکار و توزیع؛ نه سرمایه‌گذاری استارتاپی.,فرم رسمی ROG Dev Accelerator؛ انتخاب محدود
+18,ASUS / Republic of Gamers (ROG),asus,ROG Global,https://rog.asus.com/,web,صفحه رسمی محصولات و اکوسیستم ROG.,فرم رسمی ROG Dev Accelerator؛ انتخاب محدود
+19,SteamVR Ecosystem,steamvr,SteamVR Developer Resources,https://developer.valvesoftware.com/wiki/SteamVR,web,منابع فنی توسعه SteamVR.,مسیر استاندارد فنی و پشتیبانی انتشار؛ نه سرمایه‌گذاری
+19,SteamVR Ecosystem,steamvr,Steamworks Contact,https://partner.steamgames.com/contact/,web,پشتیبانی رسمی توسعه‌دهندگان و ناشران Steam.,مسیر استاندارد فنی و پشتیبانی انتشار؛ نه سرمایه‌گذاری
+19,SteamVR Ecosystem,steamvr,OpenXR — Khronos,https://www.khronos.org/openxr/,web,استاندارد باز برای توسعه چنددستگاهی XR.,مسیر استاندارد فنی و پشتیبانی انتشار؛ نه سرمایه‌گذاری
+20,Sony Innovation Fund / Sony Ventures,sonyinnovation,Sony Innovation Fund — Contact,https://www.sonyinnovationfund.com/contact/,web,صفحه تماس رسمی صندوق نوآوری Sony؛ برای ارتباط و ارجاع درخواست.,صفحه تماس رسمی؛ فرم pitch عمومی یا ایمیل مستقیم در صفحه قابل مشاهده نبود
+20,Sony Innovation Fund / Sony Ventures,sonyinnovation,Sony Innovation Fund — About & Investment Focus,https://www.sonyinnovationfund.com/about/,web,معرفی صندوق، تیم و حوزه‌های سرمایه‌گذاری اعلام‌شده.,صفحه تماس رسمی؛ فرم pitch عمومی یا ایمیل مستقیم در صفحه قابل مشاهده نبود
+20,Sony Innovation Fund / Sony Ventures,sonyinnovation,Sony Group — Contact Us,https://www.sony.com/en/SonyInfo/SupportAll/,web,مسیر تماس عمومی شرکت‌های Sony بر اساس دسته و کشور.,صفحه تماس رسمی؛ فرم pitch عمومی یا ایمیل مستقیم در صفحه قابل مشاهده نبود
